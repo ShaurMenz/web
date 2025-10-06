@@ -1,0 +1,131 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    font-size: 17px;
+}
+header { padding: 10px 0 20px 50px; }
+.menu { display: flex; list-style: none; padding: 0; }
+.menu li { margin-right: 20px; }
+.menu a { text-decoration: none; color: black; font-weight: 500; }
+.menu a:hover { color: red; }
+main { padding: 20px 50px; }
+img { max-width: 100%; }
+table { border-collapse: collapse; width: 600px; }
+th, td { border: 1px solid black; padding: 10px; text-align: center; }
+footer {
+    background: black; color: white;
+    padding: 20px; text-align: center;
+}
+footer a { color: white; text-decoration: none; }
+.cards { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 15px; text-align: center; width: 220px;
+}
+.card img { width: 100%; border-radius: 8px; }
+.card button {
+    margin-top: 10px; width: 100%;
+    padding: 8px; border: none; border-radius: 6px;
+    background: black; color: white; cursor: pointer;
+}
+.card button:hover { background: #333; }
+form { max-width: 500px; }
+label { display: block; margin: 5px 0; }
+input, select, textarea {
+    width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+}
+textarea { resize: vertical; }
+button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+.order-form { max-width: 100%; }
+.form-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+.form-block { flex: 1; min-width: 280px; }
+.form-actions { margin-top: 20px; display: flex; gap: 20px; }
+.auth-section {
+    background: url("photo-1504674900247-0877df9cc836.avif") no-repeat center center;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 50px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-section form { 
+    background: rgba(0,0,0,0.5); 
+    display: inline-block; 
+    padding: 20px; 
+    border-radius: 10px; 
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    margin-right: 8px;
+    cursor: pointer;
+    vertical-align: middle;
+    position: relative;
+}
+
+input[type="radio"] {
+    border-radius: 50%;
+}
+
+input[type="checkbox"]:checked {
+    background-color: black;
+    border-color: black;
+}
+
+input[type="radio"]:checked {
+    background-color: black;
+    border-color: black;
+}
+
+input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: white;
+    font-size: 14px;
+    position: absolute;
+    left: 2px;
+    top: -2px;
+}
+
+input[type="radio"]:checked::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+}
+
+.add-btn {
+    display: block;
+    width: 100%;
+    background: black;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.add-btn:hover {
+    background: #333;
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Food Construct — Собрать ланч</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="lab1.css">
+</head>
+<body>
+
+<header>
+    <h1> Food Construct </h1>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">О нас</a></li>
+            <li><a href="order.html">Собрать ланч</a></li>
+            <li><a href="feedback.html">Обратная связь</a></li>
+            <li><a href="auth.html">Вход</a></li>
+            <li><a href="#footer">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h2>Выберите суп</h2>
+<div class="cards">
+    <div class="card">
+        <img src="gaspacho.jpg" alt="Гаспачо">
+        <p><strong>195₽</strong><br>Гаспачо<br>350 г</p>
+        <input type="radio" id="gaspacho" name="soup" value="gaspacho" required hidden>
+        <label for="gaspacho" class="add-btn">Добавить</label>
+    </div>
+    <div class="card">
+        <img src="mashroom_soup.jpg" alt="Грибной суп">
+        <p><strong>185₽</strong><br>Грибной суп<br>330 г</p>
+        <input type="radio" id="mushroom" name="soup" value="mushroom" hidden>
+        <label for="mushroom" class="add-btn">Добавить</label>
+    </div>
+    <div class="card">
+        <img src="norwegien_soupjpg.jpg" alt="Норвежский суп">
+        <p><strong>270₽</strong><br>Норвежский суп<br>330 г</p>
+        <input type="radio" id="norwegian" name="soup" value="norwegian" hidden>
+        <label for="norwegian" class="add-btn">Добавить</label>
+    </div>
+</div>
+
+<h2>Выберите главное блюдо</h2>
+<div class="cards">
+    <div class="card">
+        <img src="fries.jpg" alt="Жареная картошка">
+        <p><strong>150₽</strong><br>Жареная картошка<br>250 г</p>
+        <input type="radio" id="potatoes" name="main" value="potatoes" required hidden>
+        <label for="potatoes" class="add-btn">Добавить</label>
+    </div>
+    <div class="card">
+        <img src="lasania.jpg" alt="Лазанья">
+        <p><strong>385₽</strong><br>Лазанья<br>310 г</p>
+        <input type="radio" id="lasagna" name="main" value="lasagna" hidden>
+        <label for="lasagna" class="add-btn">Добавить</label>
+    </div>
+    <div class="card">
+        <img src="kotleti.jpg" alt="Котлеты с пюре">
+        <p><strong>225₽</strong><br>Котлеты с пюре<br>280 г</p>
+        <input type="radio" id="cutlets" name="main" value="cutlets" hidden>
+        <label for="cutlets" class="add-btn">Добавить</label>
+    </div>
+</div>
+
+<h2>Выберите напиток</h2>
+<div class="cards">
+    <div class="card">
+        <img src="orange_juice.jpg" alt="Апельсиновый сок">
+        <p><strong>120₽</strong><br>Апельсиновый сок<br>300 мл</p>
+        <input type="radio" id="orange" name="drink" value="orange" required hidden>
+        <label for="orange" class="add-btn">Добавить</label>
+    </div>
+    <div class="card">
+        <img src="apple_juice.jpg" alt="Яблочный сок">
+        <p><strong>90₽</strong><br>Яблочный сок<br>300 мл</p>
+        <input type="radio" id="apple" name="drink" value="apple" hidden>
+        <label for="apple" class="add-btn">Добавить</label>
+    </div>
+    <div class="card">
+        <img src="carrot_juice.jpg" alt="Морковный сок">
+        <p><strong>110₽</strong><br>Морковный сок<br>300 мл</p>
+        <input type="radio" id="carrot" name="drink" value="carrot" hidden>
+        <label for="carrot" class="add-btn">Добавить</label>
+    </div>
+</div>
+
+
+    <h2>Сделать заказ</h2>
+    <form action="https://httpbin.org/post" method="POST" class="order-form">
+        <div class="form-columns">
+            <div class="form-block">
+                <h3>Ваш заказ</h3>
+                <label for="soup">Суп</label>
+                <select id="soup" name="soup" required>
+                    <option value="">-- Выберите суп --</option>
+                    <option value="gaspacho">Гаспачо</option>
+                    <option value="mushroom">Грибной суп</option>
+                    <option value="norwegian">Норвежский суп</option>
+                </select>
+                <label for="main">Главное блюдо</label>
+                <select id="main" name="main" required>
+                    <option value="">-- Выберите блюдо --</option>
+                    <option value="potatoes">Жареная картошка</option>
+                    <option value="lasagna">Лазанья</option>
+                    <option value="cutlets">Котлеты</option>
+                </select>
+                <label for="drink">Напиток</label>
+                <select id="drink" name="drink" required>
+                    <option value="">-- Выберите напиток --</option>
+                    <option value="orange">Апельсиновый сок</option>
+                    <option value="apple">Яблочный сок</option>
+                    <option value="carrot">Морковный сок</option>
+                </select>
+                <label for="comment">Комментарии</label>
+                <textarea id="comment" name="comment"></textarea>
+            </div>
+
+            <div class="form-block">
+                <h3>Ваши данные</h3>
+                <label for="name">Имя</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                <input type="checkbox" id="subscribe" name="subscribe" checked>
+                <label for="subscribe">Получать скидки</label>
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" required>
+                <label for="address">Адрес</label>
+                <input type="text" id="address" name="address" required>
+                <fieldset>
+                    <legend>Время доставки</legend>
+                    <input type="radio" id="asap" name="delivery" value="asap" required>
+                    <label for="asap">Как можно скорее</label><br>
+                    <input type="radio" id="later" name="delivery" value="later">
+                    <label for="later">К указанному времени</label>
+                </fieldset>
+                <label for="time">Укажите время доставки</label>
+                <input type="time" id="time" name="time" min="07:00" max="23:00" step="300">
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="reset">Сбросить</button>
+            <button type="submit">Отправить</button>
+        </div>
+    </form>
+</main>
+
+<footer id="footer">
+    <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+</footer>
+</body>
+</html>

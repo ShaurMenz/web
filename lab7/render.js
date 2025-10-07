@@ -13,10 +13,19 @@ function renderAll() {
   const activeFilters = {};
   const sortedDishes = {};
 
+  const categoryToInput = {
+    "soup": "soupInput",
+    "main-course": "mainInput",
+    "salad": "starterInput",
+    "drink": "drinkInput",
+    "dessert": "dessertInput"
+  };
+
   categories.forEach(cat => {
     selected[cat] = null;
     activeFilters[cat] = null;
-    inputs[cat] = document.querySelector(`#${cat}Input`);
+    const inputId = categoryToInput[cat];
+    inputs[cat] = inputId ? document.querySelector(`#${inputId}`) : null;
     sortedDishes[cat] = dishes
       .filter(d => d.category === cat)
       .sort((a, b) => a.name.localeCompare(b.name));
@@ -26,11 +35,11 @@ function renderAll() {
     const section = document.createElement("section");
     section.dataset.category = cat;
     const titles = {
-      starter: "Выберите закуску",
-      soup: "Выберите суп",
-      main: "Выберите главное блюдо",
-      dessert: "Выберите десерт",
-      drink: "Выберите напиток"
+      "salad": "Выберите салат",
+      "soup": "Выберите суп",
+      "main-course": "Выберите главное блюдо",
+      "dessert": "Выберите десерт",
+      "drink": "Выберите напиток"
     };
     const title = titles[cat] || `Раздел: ${cat}`;
     section.innerHTML = `<h2>${title}</h2>`;
@@ -109,9 +118,9 @@ function renderAll() {
       if (selected[cat]) {
         empty = false;
         html += `<p><strong>${
-          cat === "starter" ? "Закуска" :
+          cat === "salad" ? "Салат" :
           cat === "soup" ? "Суп" :
-          cat === "main" ? "Главное блюдо" :
+          cat === "main-course" ? "Главное блюдо" :
           cat === "dessert" ? "Десерт" :
           cat === "drink" ? "Напиток" : cat
         }</strong><br>
@@ -134,45 +143,12 @@ function renderAll() {
     });
   }
 
-  const form = document.querySelector(".order-form");
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const required = ["starter", "soup", "main", "drink"];
-      const missing = required.filter(cat => !document.querySelector(`#${cat}Input`).value);
-
-      if (missing.length > 0) {
-        showNotification("Ошибка", "Ничего не выбрано. Выберите блюда для заказа");
-        return;
-      }
-
-      showNotification("Успешно", "Заказ успешно оформлен ✅");
-    });
-  }
-
-  function showNotification(title, message) {
-    const existing = document.querySelector(".notification");
-    if (existing) existing.remove();
-    const wrapper = document.createElement("div");
-    wrapper.className = "notification";
-    wrapper.innerHTML = `
-      <div class="notification-content">
-        <h3>${title}</h3>
-        <p>${message}</p>
-        <button id="notif-ok">Окей 👌</button>
-      </div>
-    `;
-    document.body.appendChild(wrapper);
-    wrapper.querySelector("#notif-ok").addEventListener("click", () => wrapper.remove());
-  }
-
   const combos = document.querySelectorAll(".combo");
   const sections = [...document.querySelectorAll("section[data-category]")];
   const categoryMap = {
     "Суп": "soup",
-    "Главное блюдо": "main",
-    "Салат": "starter",
+    "Главное блюдо": "main-course",
+    "Салат": "salad",
     "Напиток": "drink",
     "Десерт": "dessert"
   };
@@ -201,7 +177,11 @@ function renderAll() {
       if (selectedCats.length === 1 && selectedCats[0] === "dessert") {
         dessertAdded = !dessertAdded;
         combo.classList.toggle("active-combo", dessertAdded);
+        allowedCategories = [...new Set([...(activeCombo ? [...activeCombo.querySelectorAll("img")].map(i => categoryMap[i.alt]) : []), ...(dessertAdded ? ["dessert"] : [])])];
         updateStatusText();
+        highlightSections(allowedCategories);
+        lockSectionsExcept(allowedCategories);
+        cancelBtn.style.display = allowedCategories.length ? "inline-block" : "none";
         return;
       }
 
@@ -214,29 +194,20 @@ function renderAll() {
       combo.classList.add("active-combo");
       cancelBtn.style.display = "inline-block";
 
-      allowedCategories = dessertAdded
-        ? [...selectedCats, "dessert"]
-        : selectedCats;
-
+      allowedCategories = [...new Set([...selectedCats, ...(dessertAdded ? ["dessert"] : [])])];
       updateStatusText();
-      highlightSections(selectedCats);
+      highlightSections(allowedCategories);
       lockSectionsExcept(allowedCategories);
     });
   });
 
   cancelBtn.addEventListener("click", () => {
     activeCombo = null;
-    allowedCategories = dessertAdded ? ["dessert"] : [];
+    dessertAdded = false;
+    allowedCategories = [];
     cancelBtn.style.display = "none";
-    combos.forEach(c => {
-      if (![...c.querySelectorAll("img")].some(img => img.alt === "Десерт")) {
-        c.classList.remove("active-combo");
-      }
-    });
-    sections.forEach(s => {
-      s.classList.remove("highlight-section");
-      s.classList.remove("locked-section");
-    });
+    combos.forEach(c => c.classList.remove("active-combo"));
+    sections.forEach(s => s.classList.remove("highlight-section", "locked-section"));
     updateStatusText();
   });
 
@@ -248,17 +219,17 @@ function renderAll() {
     const baseCats = activeCombo
       ? [...activeCombo.querySelectorAll("img")].map(img => categoryMap[img.alt])
       : [];
-    const totalCats = dessertAdded ? [...baseCats, "dessert"] : baseCats;
+    const totalCats = [...new Set([...baseCats, ...(dessertAdded ? ["dessert"] : [])])];
     comboStatus.innerHTML = `<p>Собираем комбо: ${formatComboList(totalCats)}</p>`;
   }
 
   function formatComboList(cats) {
     const names = {
-      soup: "Суп",
-      main: "Главное блюдо",
-      starter: "Салат",
-      drink: "Напиток",
-      dessert: "Десерт"
+      "soup": "Суп",
+      "main-course": "Главное блюдо",
+      "salad": "Салат",
+      "drink": "Напиток",
+      "dessert": "Десерт"
     };
     return cats.map(c => names[c] || c).join(" + ");
   }
@@ -275,16 +246,57 @@ function renderAll() {
 
   function lockSectionsExcept(activeCats) {
     sections.forEach(sec => {
-      const isDessert = sec.dataset.category === "dessert";
-      if (isDessert && !activeCats.includes("dessert")) {
-        sec.classList.add("locked-section");
-        return;
-      }
-      if (!activeCats.includes(sec.dataset.category)) {
-        sec.classList.add("locked-section");
-      } else {
+      if (activeCats.includes(sec.dataset.category)) {
         sec.classList.remove("locked-section");
+      } else {
+        sec.classList.add("locked-section");
       }
     });
+  }
+
+  const form = document.querySelector(".order-form");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      let requiredCats = [];
+
+      if (activeCombo) {
+        requiredCats = [...activeCombo.querySelectorAll("img")]
+          .map(img => categoryMap[img.alt])
+          .filter(Boolean);
+      } else {
+        requiredCats = ["soup", "main-course", "salad", "drink"];
+      }
+
+      if (dessertAdded && !requiredCats.includes("dessert")) {
+        requiredCats.push("dessert");
+      }
+
+      const missing = requiredCats.filter(cat => !selected[cat]);
+
+      if (missing.length > 0) {
+        showNotification("Ошибка", "Выберите все обязательные блюда для заказа");
+        return;
+      }
+
+      showNotification("Успешно", "Заказ успешно оформлен ✅");
+    });
+  }
+
+  function showNotification(title, message) {
+    const existing = document.querySelector(".notification");
+    if (existing) existing.remove();
+    const wrapper = document.createElement("div");
+    wrapper.className = "notification";
+    wrapper.innerHTML = `
+      <div class="notification-content">
+        <h3>${title}</h3>
+        <p>${message}</p>
+        <button id="notif-ok">Окей 👌</button>
+      </div>
+    `;
+    document.body.appendChild(wrapper);
+    wrapper.querySelector("#notif-ok").addEventListener("click", () => wrapper.remove());
   }
 }

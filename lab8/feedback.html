@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Food Construct — Обратная связь</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="lab1.css">
+</head>
+<body>
+
+<header>
+    <h1> Food Construct </h1>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">О нас</a></li>
+            <li><a href="order.html">Собрать ланч</a></li>
+            <li><a href="checkout.html">Оформить заказ</a></li>
+            <li><a href="feedback.html">Обратная связь</a></li>
+            <li><a href="auth.html">Вход</a></li>
+            <li><a href="#footer">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h2>Обратная связь</h2>
+    <form action="https://httpbin.org/post" method="POST" enctype="multipart/form-data">
+        <p><label for="fullname">ФИО</label><input type="text" id="fullname" name="fullname" required></p>
+        <p><label for="email">Email</label><input type="email" id="email" name="email" required></p>
+        <p>
+            <label>Откуда узнали:</label><br>
+            <input type="radio" id="source1" name="source" value="search" required><label for="source1">Поиск</label><br>
+            <input type="radio" id="source2" name="source" value="friends"><label for="source2">Друзья</label><br>
+            <input type="radio" id="source3" name="source" value="social"><label for="source3">Соцсети</label>
+        </p>
+        <p>
+            <label for="type">Тип обращения</label>
+            <select id="type" name="type" required>
+                <option value="">Выберите</option>
+                <option value="complaint">Жалоба</option>
+                <option value="suggestion">Предложение</option>
+            </select>
+        </p>
+        <p><label for="message">Сообщение</label><textarea id="message" name="message" rows="5" required></textarea></p>
+        <p><label for="file">Вложение</label><input type="file" id="file" name="file"></p>
+        <p><input type="checkbox" id="consent" name="consent" required><label for="consent">Согласие на обработку данных</label></p>
+        <button type="submit">Отправить</button>
+    </form>
+</main>
+
+<footer id="footer">
+    <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Food Construct — Вход</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="lab1.css">
+</head>
+<body>
+
+<header>
+    <h1> Food Construct </h1>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">О нас</a></li>
+            <li><a href="order.html">Собрать ланч</a></li>
+            <li><a href="checkout.html">Оформить заказ</a></li>
+            <li><a href="feedback.html">Обратная связь</a></li>
+            <li><a href="auth.html">Вход</a></li>
+            <li><a href="#footer">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="auth-section">
+    <h2>Вход в систему</h2>
+    <form action="https://httpbin.org/post" method="POST">
+        <p><label for="username">Логин</label><input type="text" id="username" name="username" required></p>
+        <p><label for="password">Пароль</label><input type="password" id="password" name="password" required></p>
+        <p><input type="checkbox" id="remember" name="remember"><label for="remember">Запомнить меня</label></p>
+        <p><button type="submit">Войти</button></p>
+    </form>
+</main>
+
+<footer id="footer">
+    <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+</footer>
+</body>
+</html>
